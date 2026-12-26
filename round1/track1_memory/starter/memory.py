@@ -18,6 +18,11 @@ CUTOFF = 0.45                # above any single clue, so one clue is never enoug
 SAME_WORD = {"mug": "cup", "corridor": "hallway"}
 FILLER = {"a", "and", "any", "do", "enter", "find", "next", "not", "of", "the", "to"}
 
+# Objects that suggest a room type. Written by hand, so a room guessed this way is "inferred".
+ROOM_CUES = {"fridge": "kitchen", "stove": "kitchen", "sink": "kitchen",
+             "sofa": "living_room", "tv": "living_room", "dining_table": "dining_room",
+             "desk": "study", "bookshelf": "study"}
+
 
 def same_word(word):
     return SAME_WORD.get(word, word)
@@ -34,6 +39,12 @@ def objects_in(situation):
     for through_door in situation.get("glimpses", {}).values():
         seen += through_door
     return {same_word(obj) for obj in seen}
+
+
+def guess_room(objects):
+    """The room type these objects suggest, or None if they suggest nothing or disagree."""
+    rooms = {ROOM_CUES[obj] for obj in objects if obj in ROOM_CUES}
+    return rooms.pop() if len(rooms) == 1 else None
 
 
 def mission_words(mission):
@@ -66,6 +77,7 @@ class Memory:
         self.events = []      # current-run events, in order
         self.beliefs = []     # Belief objects, built from events and consolidation
         self.door_links = {}  # (room, direction) -> the same door seen from the other room
+        self.glimpses = {}    # room -> {"step": n, "doors": {direction: [objects seen]}}
         self.start = None
         self.current_room = None
         self.moves = []       # every real room-to-room move
@@ -106,6 +118,9 @@ class Memory:
         self._check_for_gap(event)
         if "observed" in event:
             self._update_objects(event["location_id"], event["observed"], event["step"])
+        if "glimpses" in event["outcome"]:
+            self.glimpses[event["location_id"]] = {"step": event["step"],
+                                                   "doors": event["outcome"]["glimpses"]}
         self._update_door(event)
         self._update_position(event)
 
@@ -270,8 +285,142 @@ class Memory:
     # ------------------------------------------------------------- both layers
     def get_context(self, current_observation):
         """-> {"prior": [...], "current_run": [...], "conflicts": [...], "unknowns": [...]}
-        unknowns: what memory has no evidence about (a curiosity signal)."""
-        raise NotImplementedError
+        Only reads memory. Every entry says which step or experience it came from."""
+        obs = current_observation
+        room = obs.get("location_id")
+        glimpses, glimpse_source = self._glimpses_for(obs)
+        situation = {"location_type": obs.get("location_type"), "mission": obs.get("mission") or "",
+                     "visible": self._visible_for(obs), "glimpses": glimpses}
+
+        prior, conflicts = [], []
+        for exp, score in self.retrieve(situation, k=None):   # every match, so no conflict is missed
+            relation, found = self._compare(exp, room, situation, glimpse_source)
+            conflicts += found
+            prior.append({"id": exp["id"], "environment": exp["environment"], "score": score,
+                          "relation": relation, "lesson": exp["lesson"], "action": exp["action"],
+                          "outcome": exp["outcome"], "times_observed": exp["times_observed"],
+                          "last_seen": exp["last_seen"]})
+        return {"prior": prior,
+                "current_run": self._facts_for(room, situation, glimpse_source),
+                "conflicts": conflicts,
+                "unknowns": self._unknowns_for(room, obs, glimpses)}
+
+    # -- what we can say about the current room, from the observation or else from memory
+    def _glimpses_for(self, obs):
+        now = obs.get("glimpses") or (obs.get("last_outcome") or {}).get("glimpses")
+        if now:
+            return now, f"step:{obs['step']}" if "step" in obs else "current_observation"
+        remembered = self.glimpses.get(obs.get("location_id"))
+        return (remembered["doors"], f"step:{remembered['step']}") if remembered else ({}, None)
+
+    def _visible_for(self, obs):
+        if "visible" in obs:
+            return obs["visible"]
+        if "detections" in obs:
+            return [d["label"] for d in obs["detections"]]
+        return [b.subject["label"] for b in self._objects_in(obs.get("location_id")) if b.status == "known"]
+
+    def _objects_in(self, room):
+        return [b for b in self.beliefs if b.subject.get("type") == "object" and b.location == room]
+
+    # -- comparing an old lesson with today
+    def _compare(self, exp, room, situation, glimpse_source):
+        """-> ("agrees" | "differs" | "untested", conflicts). Only lessons about a move from this
+        kind of room can be checked. The lesson stays true where it was learned."""
+        direction = exp["action"].get("direction")
+        here = situation["location_type"]
+        if direction is None or here is None or same_word(here) != same_word(exp["situation"]["location_type"]):
+            return "untested", []
+        agrees, conflicts = False, []
+
+        # the door: a success says it was open, a "blocked" tag says it was locked
+        claim = "open" if exp["outcome"] == "success" else "locked" if "blocked" in exp["tags"] else None
+        door = self.door_state(room, direction)
+        if claim and door["state"] != "unknown":
+            if door["state"] == claim:
+                agrees = True
+            else:
+                conflicts.append(self._conflict(
+                    exp, "door", f"door {direction} of {room}", f"was {claim} in {exp['environment']}",
+                    f"{door['state']} when last checked", door["source"], "known"))
+
+        # the room behind the door
+        claimed_room = self._room_in_lesson(exp)
+        today_room, seen, source = self._room_beyond(room, direction, situation["glimpses"], glimpse_source)
+        if claimed_room and today_room:
+            if claimed_room == today_room:
+                agrees = True
+            else:
+                conflicts.append(self._conflict(
+                    exp, "room", f"room {direction} of {room}", f"was a {claimed_room} in {exp['environment']}",
+                    f"looks like a {today_room} (saw {', '.join(seen)})", source, "inferred"))
+        return ("differs" if conflicts else "agrees" if agrees else "untested"), conflicts
+
+    @staticmethod
+    def _conflict(exp, kind, about, prior_claim, current_claim, source, status):
+        return {"kind": kind, "about": about,
+                "prior": {"source": exp["id"], "claim": prior_claim, "lesson": exp["lesson"],
+                          "times_observed": exp["times_observed"], "last_seen": exp["last_seen"]},
+                "current": {"source": source, "claim": current_claim, "status": status},
+                "stronger": "current",
+                "why": "today's evidence is from this house; the old lesson is from another one"}
+
+    @staticmethod
+    def _room_in_lesson(exp):
+        """The first room type a successful move's lesson names, other than the room it started in."""
+        if exp["outcome"] != "success":
+            return None
+        text = exp["lesson"].lower().replace(" ", "_")
+        named = {r: text.find(r) for r in set(ROOM_CUES.values())
+                 if r in text and r != exp["situation"]["location_type"]}
+        return min(named, key=named.get, default=None)
+
+    def _room_beyond(self, room, direction, glimpses, glimpse_source):
+        """-> (guessed room type, objects behind the guess, source). Being in the room beats a glimpse."""
+        other_side = self.door_links.get((room, direction))
+        inside = [b for b in self._objects_in(other_side[0]) if b.status == "known"] if other_side else []
+        guess = guess_room([b.subject["label"] for b in inside])
+        if guess:
+            return guess, [b.subject["label"] for b in inside], inside[-1].supporting[-1]
+        seen = glimpses.get(direction, [])
+        return guess_room(seen), seen, glimpse_source
+
+    # -- today's facts: this room, plus objects elsewhere that the mission names
+    def _facts_for(self, room, situation, glimpse_source):
+        doors = [self.door_state(room, d) for d in OPPOSITE]
+        facts = [{"type": "door", **door} for door in doors if door["state"] != "unknown"]
+        for direction, seen in situation["glimpses"].items():
+            facts.append({"type": "glimpse", "room": room, "direction": direction, "seen": seen,
+                          "status": "known", "source": glimpse_source,
+                          "looks_like": {"room_type": guess_room(seen), "status": "inferred"}
+                          if guess_room(seen) else None})
+        facts += [self._object_fact(b, "in this room") for b in self._objects_in(room)]
+        words = mission_words(situation["mission"])
+        for b in self.beliefs:
+            if b.subject.get("type") == "object" and b.location != room:
+                if {same_word(w) for w in b.subject["label"].split("_")} <= words:
+                    facts.append(self._object_fact(b, "named in the mission"))
+        facts += [{"type": "failed_action", **f} for f in self.failed_actions() if f["location_id"] == room]
+        return facts
+
+    @staticmethod
+    def _object_fact(belief, why):
+        return {"type": "object", "fact": belief.fact, "location": belief.location, "status": belief.status,
+                "confidence": belief.confidence, "last_seen": belief.last_confirmed,
+                "source": belief.supporting[-1], "not_seen_at": list(belief.counterexamples), "why": why}
+
+    # -- what memory can't answer
+    def _unknowns_for(self, room, obs, glimpses):
+        listed = {e if isinstance(e, str) else e["direction"] for e in obs.get("exits", [])}
+        exits = listed | set(glimpses)
+        unknowns = [{"about": f"door {d} of {room}", "note": "seen but never tried"}
+                    for d in OPPOSITE if d in exits and self.door_state(room, d)["state"] == "unknown"]
+        if not exits:
+            unknowns.append({"about": f"exits of {room}", "note": "never looked for, so there may be others"})
+        for detail in ("location_type", "mission"):
+            if not obs.get(detail):
+                unknowns.append({"about": detail, "note": "not given, so fewer old lessons can be matched"})
+        return [{**u, "status": "unknown"} for u in unknowns]
 
     def consolidate(self, min_support=3):
         """Turn repeated observations into a cautious lesson (a persistent Belief).

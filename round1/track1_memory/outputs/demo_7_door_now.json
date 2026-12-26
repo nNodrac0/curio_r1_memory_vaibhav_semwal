@@ -9,7 +9,137 @@
     },
     "note": "Use current_run_door_changes.jsonl. North from L1 was locked (step 2), worked (step 6), then locked again (step 9). What does your memory say about that door now, and what history does it keep?"
   },
-  "output": null,
-  "status": "not_implemented",
+  "output": {
+    "prior": [],
+    "current_run": [
+      {
+        "type": "door",
+        "room": "L1",
+        "direction": "N",
+        "state": "locked",
+        "confidence": 0.95,
+        "last_checked": 9,
+        "source": "step:9",
+        "history": [
+          {
+            "state": "locked",
+            "sources": [
+              "step:2"
+            ],
+            "status": "contradicted",
+            "superseded_by": "step:6"
+          },
+          {
+            "state": "open",
+            "sources": [
+              "step:6",
+              "step:8"
+            ],
+            "status": "contradicted",
+            "superseded_by": "step:9"
+          },
+          {
+            "state": "locked",
+            "sources": [
+              "step:9"
+            ],
+            "status": "known",
+            "superseded_by": null
+          }
+        ]
+      },
+      {
+        "type": "door",
+        "room": "L1",
+        "direction": "S",
+        "state": "open",
+        "confidence": 0.95,
+        "last_checked": 1,
+        "source": "step:1",
+        "history": [
+          {
+            "state": "open",
+            "sources": [
+              "step:1"
+            ],
+            "status": "known",
+            "superseded_by": null
+          }
+        ]
+      },
+      {
+        "type": "door",
+        "room": "L1",
+        "direction": "W",
+        "state": "open",
+        "confidence": 0.95,
+        "last_checked": 5,
+        "source": "step:5",
+        "history": [
+          {
+            "state": "open",
+            "sources": [
+              "step:3",
+              "step:5"
+            ],
+            "status": "known",
+            "superseded_by": null
+          }
+        ]
+      },
+      {
+        "type": "object",
+        "fact": "green plant is in L1",
+        "location": "L1",
+        "status": "known",
+        "confidence": 0.95,
+        "last_seen": 9,
+        "source": "step:9",
+        "not_seen_at": [],
+        "why": "in this room"
+      },
+      {
+        "type": "failed_action",
+        "step": 2,
+        "source": "step:2",
+        "location_id": "L1",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "reason": "door_locked"
+      },
+      {
+        "type": "failed_action",
+        "step": 9,
+        "source": "step:9",
+        "location_id": "L1",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "reason": "door_locked"
+      }
+    ],
+    "conflicts": [],
+    "unknowns": [
+      {
+        "about": "exits of L1",
+        "note": "never looked for, so there may be others",
+        "status": "unknown"
+      },
+      {
+        "about": "location_type",
+        "note": "not given, so fewer old lessons can be matched",
+        "status": "unknown"
+      },
+      {
+        "about": "mission",
+        "note": "not given, so fewer old lessons can be matched",
+        "status": "unknown"
+      }
+    ]
+  },
+  "status": "ok",
   "note": ""
 }

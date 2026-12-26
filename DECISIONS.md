@@ -62,3 +62,36 @@
 ## Ties
 - Chose: most often observed first, then most recent.
 - Why: file order is accidental.
+
+## Conflicts cover doors and rooms
+- Chose: compare old door results with today's doors, and old room types with what is behind a door today. Room conflicts are marked `inferred`.
+- Why: exp_007 says east is the living room, but today east shows a fridge and sink. A door check alone would miss that.
+- Considered and rejected: doors only.
+- Limitation: room types come from a short hand-written list of objects, and the old room type is read from the lesson's wording.
+
+## An old lesson is never marked wrong
+- Chose: say it differs from this house, and that today's evidence is stronger here.
+- Why: a locked door here doesn't undo four good results in house A.
+- Considered and rejected: marking the old lesson contradicted.
+
+## Every matched lesson is labelled
+- Chose: `agrees`, `differs` or `untested`, for every match above the cutoff and not only the top three.
+- Why: otherwise "agrees" and "never checked" look the same.
+
+## Today's facts: this room plus objects the mission names
+- Chose: doors, glimpses, objects and failures for the current room, plus mission objects seen elsewhere.
+- Why: the full log keeps growing, but this room alone would hide the red cup already seen in L5.
+- Considered and rejected: everything, and this room only.
+
+## Remember what was seen in a room
+- Chose: use remembered exits, glimpses and objects when the observation doesn't include them. A fresh view wins.
+- Why: demo 4 lists no exits, but step 3 saw all four doorways.
+
+## Room type is never guessed for the current room
+- Chose: if the room type or mission isn't given, say so in `unknowns`.
+- Why: a plant doesn't prove a room is a hallway.
+- Limitation: simulator observations never include a room type or mission, so no lessons matched one we tried.
+
+## Unknowns
+- Chose: untried exits, exits never looked for, and missing query details.
+- Why: in the door-change log the agent never looked around in L1, so there may be exits it hasn't seen.
