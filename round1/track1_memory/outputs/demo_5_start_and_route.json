@@ -1,0 +1,64 @@
+{
+  "demo": "5_start_and_route",
+  "input": null,
+  "output": {
+    "start": "L0",
+    "route": [
+      "L0",
+      "L1",
+      "L3",
+      "L5",
+      "L4",
+      "L7",
+      "L4"
+    ],
+    "moves": [
+      {
+        "step": 2,
+        "from": "L0",
+        "to": "L1",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      },
+      {
+        "step": 5,
+        "from": "L1",
+        "to": "L3",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      },
+      {
+        "step": 7,
+        "from": "L3",
+        "to": "L5",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      },
+      {
+        "step": 9,
+        "from": "L5",
+        "to": "L4",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      },
+      {
+        "step": 10,
+        "from": "L4",
+        "to": "L7",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      },
+      {
+        "step": 11,
+        "from": "L7",
+        "to": "L4",
+        "action": "MOVE_TO_ADJACENT_LOCATION"
+      }
+    ],
+    "gaps": [
+      {
+        "before_step": 12,
+        "from": "L4",
+        "to": "L1",
+        "note": "no recorded move explains this"
+      }
+    ]
+  },
+  "status": "ok",
+  "note": ""
+}

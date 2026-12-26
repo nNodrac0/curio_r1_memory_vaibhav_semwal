@@ -1,0 +1,18 @@
+{
+  "demo": "3_failed_actions",
+  "input": "current_run_example.jsonl",
+  "output": [
+    {
+      "step": 4,
+      "source": "step:4",
+      "location_id": "L1",
+      "action": {
+        "action": "MOVE_TO_ADJACENT_LOCATION",
+        "direction": "N"
+      },
+      "reason": "door_locked"
+    }
+  ],
+  "status": "ok",
+  "note": ""
+}
