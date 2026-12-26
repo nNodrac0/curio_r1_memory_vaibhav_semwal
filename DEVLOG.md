@@ -11,3 +11,4 @@
 - Agent got wrong: glimpsed objects were labelled as guesses, and its tests missed a bug that treated every old failure as a locked door. Both are fixed.
 - Next: agree how to turn repeated evidence into lessons, then build consolidate.
 - Later (out of scope for now): plot results for different weights.
+- Later, must revisit: how get_context learns the room type. Simulator observations don't include it, so no old lessons match. Do this after consolidate.
