@@ -95,3 +95,32 @@
 ## Unknowns
 - Chose: untried exits, exits never looked for, and missing query details.
 - Why: in the door-change log the agent never looked around in L1, so there may be exits it hasn't seen.
+
+## Lessons are ideas we write and the data tests
+- Chose: three written ideas (kitchen cue, cup and saucer, storage rooms), each checked against every prior experience.
+- Why: counting object and room pairs automatically gave "a fridge means a hallway" at 0.89, because the agent stood in a hallway and looked through a door.
+- Considered and rejected: automatic counting.
+- Changed while building: "on a dining table" became "in the dining room", because exp_019 never mentions a table.
+- Limitation: it only finds lessons we thought of, and one check reads the wording of the old lesson.
+
+## Support counts observations
+- Chose: add up `times_observed`, with at least 3 needed.
+- Why: the kitchen lesson has 7 observations but only 2 experiences, so counting experiences would drop it.
+- Limitation: two experiences may describe the same visit.
+
+## Lesson confidence
+- Chose: `(for + 1) / (for + against + 2)`.
+- Why: it starts at 0.5, never reaches 1.0, and each counterexample lowers it.
+- Considered and rejected: `for / (for + against)`, which is fully certain after a few sightings.
+
+## Support from a single house is stated, not penalised
+- Chose: list the houses and say when all support comes from one.
+- Why: every example for the cup and saucer lesson is from house A, and both against are from house B. The score of 0.73 hides that.
+- Considered and rejected: lowering the score, because the penalty would be a guess.
+
+## Today's run does not support lessons
+- Why: we guess "kitchen" because of the fridge, so counting it as proof would be circular. The logs never confirm a room type.
+
+## No lessons from compass directions
+- Why: north has no meaning across houses. "North doors are usually open" would score 0.75, mostly from one door in house A.
+- Not ruled out: a lesson such as "a locked door may open later", if more evidence appears.

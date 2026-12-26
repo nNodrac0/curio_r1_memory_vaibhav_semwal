@@ -1,7 +1,99 @@
 {
   "demo": "8_consolidation",
   "input": "all prior experiences + current run",
-  "output": null,
-  "status": "not_implemented",
+  "output": [
+    {
+      "fact": "A fridge or stove usually means a kitchen.",
+      "location": null,
+      "source": "exp_022",
+      "observed_at": "2026-11-28",
+      "confidence": 0.89,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_002",
+        "exp_022"
+      ],
+      "counterexamples": [],
+      "subject": {
+        "type": "lesson",
+        "observations_for": 7,
+        "observations_against": 0,
+        "houses_for": [
+          "house_A"
+        ],
+        "houses_against": [],
+        "note": "7 observations for, 0 against: (7 + 1) / (7 + 0 + 2) = 0.89. All support is from house_A, so it may not hold in other houses."
+      },
+      "value": "",
+      "last_confirmed": null,
+      "superseded_by": null
+    },
+    {
+      "fact": "A cup next to a saucer is usually in the dining room.",
+      "location": null,
+      "source": "exp_003",
+      "observed_at": "2026-12-06",
+      "confidence": 0.73,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_003",
+        "exp_013",
+        "exp_019"
+      ],
+      "counterexamples": [
+        "exp_008",
+        "exp_014"
+      ],
+      "subject": {
+        "type": "lesson",
+        "observations_for": 7,
+        "observations_against": 2,
+        "houses_for": [
+          "house_A"
+        ],
+        "houses_against": [
+          "house_B"
+        ],
+        "note": "7 observations for, 2 against: (7 + 1) / (7 + 2 + 2) = 0.73. All support is from house_A, so it may not hold in other houses."
+      },
+      "value": "",
+      "last_confirmed": null,
+      "superseded_by": null
+    },
+    {
+      "fact": "Closets and storage rooms are usually not worth exploring.",
+      "location": null,
+      "source": "exp_005",
+      "observed_at": "2026-12-07",
+      "confidence": 0.83,
+      "status": "inferred",
+      "kind": "inferred",
+      "persistence": "persistent",
+      "supporting": [
+        "exp_005",
+        "exp_018"
+      ],
+      "counterexamples": [],
+      "subject": {
+        "type": "lesson",
+        "observations_for": 4,
+        "observations_against": 0,
+        "houses_for": [
+          "house_A",
+          "house_B"
+        ],
+        "houses_against": [],
+        "note": "4 observations for, 0 against: (4 + 1) / (4 + 0 + 2) = 0.83."
+      },
+      "value": "",
+      "last_confirmed": null,
+      "superseded_by": null
+    }
+  ],
+  "status": "ok",
   "note": ""
 }

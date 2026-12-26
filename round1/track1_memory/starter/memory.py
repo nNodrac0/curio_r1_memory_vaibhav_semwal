@@ -51,6 +51,38 @@ def mission_words(mission):
     return {same_word(w) for w in re.findall(r"\w+", mission.lower())} - FILLER
 
 
+# Lesson ideas. Each check looks at one past experience and answers:
+# True = supports the lesson, False = counterexample, None = says nothing about it.
+def fridge_means_kitchen(exp):
+    situation = exp["situation"]
+    if not {"fridge", "stove"} & set(situation["visible"]):
+        return None
+    if situation["location_type"] == "kitchen" or "kitchen" in exp["tags"]:
+        return True
+    # from a hallway the fridge is in some room next door, and we aren't told which
+    return None if same_word(situation["location_type"]) == "hallway" else False
+
+
+def cup_and_saucer_in_dining_room(exp):
+    objects = objects_in(exp["situation"])
+    text = exp["lesson"].lower()
+    together = {"cup", "saucer"} <= objects or "next to a saucer" in text or "cup and saucer" in text
+    return exp["situation"]["location_type"] == "dining_room" if together else None
+
+
+def storage_not_worth_exploring(exp):
+    if exp["situation"]["location_type"] not in ("closet", "storage"):
+        return None
+    return exp["outcome"] == "failure"
+
+
+LESSONS = {
+    "A fridge or stove usually means a kitchen.": fridge_means_kitchen,
+    "A cup next to a saucer is usually in the dining room.": cup_and_saucer_in_dining_room,
+    "Closets and storage rooms are usually not worth exploring.": storage_not_worth_exploring,
+}
+
+
 @dataclass
 class Belief:
     """One remembered fact, with where it came from (provenance)."""
@@ -423,9 +455,35 @@ class Memory:
         return [{**u, "status": "unknown"} for u in unknowns]
 
     def consolidate(self, min_support=3):
-        """Turn repeated observations into a cautious lesson (a persistent Belief).
-        Keep the supporting sources. A counterexample lowers confidence, it doesn't delete."""
-        raise NotImplementedError
+        """Test each lesson idea against the prior experiences. Ideas with enough support become
+        persistent beliefs. Counterexamples lower the confidence and are kept.
+        Today's run doesn't count: its logs never confirm a room type, so using it would be circular."""
+        self.beliefs = [b for b in self.beliefs if b.subject.get("type") != "lesson"]   # safe to run again
+        lessons = []
+        for fact, check in LESSONS.items():
+            agree = [e for e in self.prior if check(e) is True]
+            against = [e for e in self.prior if check(e) is False]
+            n_for = sum(e["times_observed"] for e in agree)
+            n_against = sum(e["times_observed"] for e in against)
+            if n_for < min_support:
+                continue
+            # starts at 0.5 with no evidence and can never reach 1.0
+            confidence = round((n_for + 1) / (n_for + n_against + 2), 2)
+            houses_for = sorted({e["environment"] for e in agree})
+            houses_against = sorted({e["environment"] for e in against})
+            note = (f"{n_for} observations for, {n_against} against: "
+                    f"({n_for} + 1) / ({n_for} + {n_against} + 2) = {confidence}.")
+            if len(houses_for) == 1:
+                note += f" All support is from {houses_for[0]}, so it may not hold in other houses."
+            lessons.append(Belief(
+                fact=fact, location=None, source=max(agree, key=lambda e: e["times_observed"])["id"],
+                observed_at=max(e["last_seen"] for e in agree + against), confidence=confidence,
+                status="inferred", kind="inferred", persistence="persistent",
+                supporting=[e["id"] for e in agree], counterexamples=[e["id"] for e in against],
+                subject={"type": "lesson", "observations_for": n_for, "observations_against": n_against,
+                         "houses_for": houses_for, "houses_against": houses_against, "note": note}))
+        self.beliefs += lessons
+        return lessons
 
     def save(self, path):
         Path(path).write_text(json.dumps({"events": self.events,
