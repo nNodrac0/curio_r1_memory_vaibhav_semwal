@@ -142,3 +142,10 @@ def test_visited_and_last_seen(example_log):
     assert example_log.visited() == ["L0", "L1", "L3", "L5", "L4", "L7"]
     assert example_log.last_seen_at("L5")["step"] == 9
     assert example_log.last_seen_at("L99") is None
+
+
+def test_cup_later_called_a_mug_is_the_same_object():
+    mem = memory([look(1, "L5", ("cup", {"color": "red"})), look(2, "L5", ("mug", {"color": "red"}))])
+    cups = [b for b in mem.beliefs if b.subject["type"] == "object"]
+    assert len(cups) == 1
+    assert cups[0].supporting == ["step:1", "step:2"]

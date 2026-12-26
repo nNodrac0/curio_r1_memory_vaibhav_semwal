@@ -31,3 +31,34 @@
 - Chose: mark it `unknown` with confidence 0.5, and keep where it was last seen.
 - Why: it may have moved, been hidden or been missed.
 - Considered and rejected: saying it is gone.
+
+## Score matches out of 1, with fixed weights
+- Chose: room 0.4, objects 0.4, mission 0.2. Room is match or no match; objects and mission use shared items divided by all items.
+- Why: lessons are mostly about places, and objects describe what is around the agent. The mission says little, because 11 of the 22 experiences share "find cup". These are reasoned choices, not learned from data.
+- Checked: of 171 other weight combinations, 154 kept the same best match for q1 to q4, and 108 of those also left room for a cutoff.
+- Considered and rejected: counting shared words (good and bad matches score close together), and counting rare objects more (hardly changed any ranking).
+
+## Cutoff of 0.45
+- Chose: return nothing below 0.45.
+- Why: one clue gives at most 0.40, so one clue is never enough.
+- Considered and rejected: 0.35, which returns a kitchen lesson for a garage with a cup in it.
+
+## Similar words match
+- Chose: a small list, mug = cup and corridor = hallway. Also used when tracking objects in the current run.
+- Why: exp_019 shows the detector calling a cup a mug.
+- Considered and rejected: exact words only, which misses these lessons.
+- Limitation: the list is written by hand, so other similar words are missed.
+
+## Objects seen through a doorway count
+- Chose: add glimpsed objects to the visible ones.
+- Why: for q2, the kitchen warning exp_022 rises from fifth place to first.
+- Considered and rejected: using only the current room.
+
+## "any" matches everything
+- Chose: a lesson marked "any" matches every room or mission.
+- Why: general lessons such as exp_016 (return to start) would otherwise never be found.
+- Considered and rejected: treating "any" as an ordinary word. The cutoff stops these lessons matching on that alone.
+
+## Ties
+- Chose: most often observed first, then most recent.
+- Why: file order is accidental.

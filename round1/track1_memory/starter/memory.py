@@ -4,12 +4,40 @@ Replace every `raise NotImplementedError`. You may change anything, as long as t
 Round 2 functions (add_event, get_context, get_start_information) keep their inputs and outputs.
 """
 import json
+import re
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 OBSERVED_CONFIDENCE = 0.95   # we saw it happen; fixed until new evidence arrives
 UNSURE_CONFIDENCE = 0.5      # evidence for and against, so we can't tell
+
+# Retrieval. Weights chosen by reasoning (see DECISIONS.md), not learned from the data.
+WEIGHTS = {"room": 0.4, "objects": 0.4, "mission": 0.2}
+CUTOFF = 0.45                # above any single clue, so one clue is never enough
+SAME_WORD = {"mug": "cup", "corridor": "hallway"}
+FILLER = {"a", "and", "any", "do", "enter", "find", "next", "not", "of", "the", "to"}
+
+
+def same_word(word):
+    return SAME_WORD.get(word, word)
+
+
+def overlap(a, b):
+    """Shared items divided by all items: 1.0 means identical sets, 0.0 means nothing in common."""
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
+def objects_in(situation):
+    """Objects in the room plus anything seen through its doorways."""
+    seen = list(situation.get("visible", []))
+    for through_door in situation.get("glimpses", {}).values():
+        seen += through_door
+    return {same_word(obj) for obj in seen}
+
+
+def mission_words(mission):
+    return {same_word(w) for w in re.findall(r"\w+", mission.lower())} - FILLER
 
 
 @dataclass
@@ -45,10 +73,28 @@ class Memory:
         self.gaps = []        # places where the log jumps between rooms
 
     # ------------------------------------------------------------ prior layer
+    def score(self, situation, experience):
+        """How well a past experience fits, from 0 to 1, with the parts that make it up."""
+        past = experience["situation"]
+        room, past_room = situation.get("location_type"), past["location_type"]
+        match = {
+            "room": float(past_room == "any" or
+                          (room is not None and same_word(room) == same_word(past_room))),
+            "objects": overlap(objects_in(situation), objects_in(past)),
+            "mission": 1.0 if past["mission"] == "any" else
+                       overlap(mission_words(situation.get("mission", "")), mission_words(past["mission"])),
+        }
+        parts = {name: round(WEIGHTS[name] * match[name], 3) for name in WEIGHTS}
+        return round(sum(parts.values()), 3), parts
+
     def retrieve(self, situation, k=3):
-        """Return up to k relevant prior experiences as [(experience, score), ...].
-        Return [] when nothing is relevant (test q5_unknown)."""
-        raise NotImplementedError("retrieve: score prior experiences against the situation")
+        """Return up to k relevant prior experiences as [(experience, score), ...], best first.
+        Returns [] when nothing reaches the cutoff. k=None returns every match."""
+        scored = [(exp, self.score(situation, exp)[0]) for exp in self.prior]
+        matches = [(exp, score) for exp, score in scored if score >= CUTOFF]
+        # ties: seen most often first, then most recent
+        matches.sort(key=lambda m: (m[1], m[0]["times_observed"], m[0]["last_seen"]), reverse=True)
+        return matches[:k]
 
     # ------------------------------------------------------- current-run layer
     def add_event(self, event):
@@ -157,7 +203,7 @@ class Memory:
         """Same label and no attribute that disagrees. Prefer the most attributes in common."""
         def shared(belief):
             return attributes.keys() & belief.subject["attributes"].keys()
-        possible = [b for b in candidates if b.subject["label"] == label
+        possible = [b for b in candidates if same_word(b.subject["label"]) == same_word(label)
                     and all(b.subject["attributes"][k] == attributes[k] for k in shared(b))]
         return max(possible, key=lambda b: len(shared(b)), default=None)
 
