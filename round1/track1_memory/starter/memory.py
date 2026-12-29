@@ -121,10 +121,18 @@ class Memory:
         """How well a past experience fits, from 0 to 1, with the parts that make it up."""
         past = experience["situation"]
         room, past_room = situation.get("location_type"), past["location_type"]
+        same_room = past_room == "any" or (room is not None and same_word(room) == same_word(past_room))
+
+        past_objects = objects_in(past)
+        if same_room:   # compare each place on its own, so clutter next door can't hide a good match
+            places = [situation.get("visible", []), *situation.get("glimpses", {}).values()]
+            objects = max(overlap({same_word(obj) for obj in place}, past_objects) for place in places)
+        else:           # one pile, so a single object next door can't look like a perfect match
+            objects = overlap(objects_in(situation), past_objects)
+
         match = {
-            "room": float(past_room == "any" or
-                          (room is not None and same_word(room) == same_word(past_room))),
-            "objects": overlap(objects_in(situation), objects_in(past)),
+            "room": float(same_room),
+            "objects": objects,
             "mission": 1.0 if past["mission"] == "any" else
                        overlap(mission_words(situation.get("mission", "")), mission_words(past["mission"])),
         }
