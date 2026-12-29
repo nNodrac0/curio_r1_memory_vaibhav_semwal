@@ -30,4 +30,5 @@
 - Agent got wrong: a half-hidden cup listed before the red one was matched to the red cup's belief, so both became red.
 - Did: fixed 07 by matching the most detailed objects first. Rerun: full memory 9/13, no cutoff 9/13, no door updates 8/13, one pile of objects 10/13. Supplied cases unchanged.
 - Decided: report 02, 03 and 12 as the three failures, and 01 as the cost of place-by-place scoring. Not patching them, so the scenarios stay a fair test.
-- Next: write-up, README, AI_USE.md and chat logs.
+- Did: the agent drafted writeup.md and checked its figures against the code.
+- Next: review the write-up, then README, AI_USE.md, setup notes and chat logs.
