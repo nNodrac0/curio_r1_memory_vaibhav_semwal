@@ -3,7 +3,7 @@
 A memory for an agent exploring a house. It finds relevant lessons from earlier houses, remembers what happened in this run, and shows both with their sources when they disagree. Plain Python, no model.
 
 - **Write-up:** [writeup.md](writeup.md)
-- **Screen recording:** TODO: video link
+- **Screen recording:** [watch on Google Drive](https://drive.google.com/file/d/1ZVUF1jRdrGk6q8wv5OdZAQrolxiW6R8K/view?usp=sharing)
 - **Code:** [round1/track1_memory/starter/memory.py](round1/track1_memory/starter/memory.py)
 
 ## Set up

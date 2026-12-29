@@ -24,4 +24,4 @@ python -m venv .venv
 Raw session logs are in `agent/logs/`, with secrets and personal details replaced by `[REDACTED]`.
 
 ## Screen recording
-Link: TODO
+Link: https://drive.google.com/file/d/1ZVUF1jRdrGk6q8wv5OdZAQrolxiW6R8K/view?usp=sharing

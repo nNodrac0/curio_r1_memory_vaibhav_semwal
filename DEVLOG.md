@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-23
+*(Written on 2026-12-29.)*
+- Did: read the brief with the agent, compared the three tracks and went through the deliverables. Leaned towards Decision at first.
+- Next: choose a track and start.
+
 ## 2026-12-26
 - Did: read the brief, reading list, starter code and data. Chose Track 1 (memory). Set up the virtual environment, repository and agent instructions.
 - Did: agreed six design choices (see DECISIONS.md), then built current-run memory: doors, objects, visited rooms, failed actions and route. 14 tests pass, and each of six deliberate bugs makes at least one test fail. Demos 2, 3 and 5 run.
@@ -14,6 +19,11 @@
 - Next: revisit the room type gap, then add load(), my own test scenarios and the metrics script.
 - Later (out of scope for now): plot results for different weights. (Done on 2026-12-29.)
 - Later, must revisit: how get_context learns the room type. Simulator observations don't include it, so no old lessons match.
+
+## 2026-12-28
+*(Written on 2026-12-29.)*
+- Did: came back to the project and reviewed with the agent what was done and what was left.
+- Next: go through the code step by step, then test scenarios, results and the write-up.
 
 ## 2026-12-29
 - Did: found that clutter seen through other doorways weakens good matches in `score`. In a hallway with 12 objects in view, the kitchen warning exp_022 was missed. Rewrote the object part myself: places are compared one by one when the room type matches, and as one pile otherwise.
