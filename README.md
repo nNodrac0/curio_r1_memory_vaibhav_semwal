@@ -1,52 +1,79 @@
-# Curio recruitment kit
+# Curio Round 1: agent memory (Track 1)
 
-Everything you need for Round 1. Needs Python 3.10+ and Pillow only. The tasks PDF has the full brief.
+A memory for an agent exploring a house. It finds relevant lessons from earlier houses, remembers what happened in this run, and shows both with their sources when they disagree. Plain Python, no model.
 
-```bash
-python -m pip install -r requirements.txt   # Pillow; add networkx yourself if you want it
-python smoke_test.py                         # checks the kit runs on your machine
-python run_agent.py --agent example_agents/keyboard_agent.py   # play the practice house yourself
-python run_agent.py --agent example_agents/random_agent.py     # a random baseline
+- **Write-up:** [writeup.md](writeup.md)
+- **Screen recording:** TODO: video link
+- **Code:** [round1/track1_memory/starter/memory.py](round1/track1_memory/starter/memory.py)
+
+## Set up
+
+Needs Python 3.10 or newer. Tested with Python 3.11.9 on Windows 11. Run these from the repository root.
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python smoke_test.py
 ```
 
-## What is here
-| path | for |
+macOS or Linux:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python smoke_test.py
+```
+
+`requirements-dev.txt` installs Pillow and pytest. The memory itself uses only the standard library.
+
+## Run
+
+With the virtual environment active, from `round1/track1_memory`:
+
+```bash
+cd round1/track1_memory
+python starter/run_demos.py            # writes outputs/demo_*.json
+python -m pytest -q tests              # 60 pass, 1 expected failure
+python tests/evaluate.py               # results and ablation, writes tests/results.json
+python tests/evaluate.py --failures    # also shows what each failed scenario returned
+```
+
+## Results
+
+| | Supplied cases | My scenarios |
+|---|---|---|
+| Full memory | 10/10 | 9/13 (8/13 on the first run) |
+
+All eight required demos run. The [write-up](writeup.md) covers the ablation and three failures.
+
+## Where things are
+
+| Path | What it is |
 |---|---|
-| `docs/interface_contract.md` | The formats every component shares. **Read this first.** |
-| `round1/track1_memory/` | `prior_experiences.json`, two current-run logs, `test_situations.json`, `starter/` |
-| `round1/track2_decision/` | `scenarios.json` (7 required + 4 stretch), `prior_experiences.json`, `starter/` |
-| `round1/track3_spatial/` | `observations.jsonl` (23 observations from a hidden house) + images, `starter/` |
-| `round1/common/` | Standard demo output format used by every `starter/run_demos.py` |
-| `curio_env/` | The simulated house world and fake vision. Optional in Round 1, handy for extra tests. |
-| `layouts/practice.json` | A practice house for the simulator. |
-| `run_agent.py` | Runs any agent and writes `runs/<name>/log.jsonl`, images and evidence. |
-| `AI_USE_TEMPLATE.md`, `DEVLOG_TEMPLATE.md`, `DECISIONS_TEMPLATE.md`, `agent/` | Templates for the Round 1 submission. |
+| `round1/track1_memory/starter/memory.py` | The memory |
+| `round1/track1_memory/outputs/` | Demo outputs |
+| `round1/track1_memory/tests/` | Tests, scenarios with their answers, and the results script |
+| `DECISIONS.md`, `DEVLOG.md` | Decisions with rejected options, and the daily log |
+| `AI_USE.md`, `CLAUDE.md`, `agent/` | How the AI agent was used, its instructions, setup and logs |
+| `KIT_README.md` | The kit's original README |
 
-**Don't read `layouts/*.json` from your agent.** That is the hidden map. Your agent may only use what
-`env.reset()`, `env.step()` and `FakeVision.detect()` return.
+The kit's folder layout is unchanged.
 
-## Round 1 starters
-```bash
-cd round1/track1_memory && python starter/run_demos.py    # writes outputs/demo_*.json
-```
-Every demo starts as `not_implemented`. Make them all `ok`.
+## Interface changes
 
-## Round 1 submission checklist
-AI use is required. Submit one GitHub repository named `curio_r1_<track>_<yourname>` with its full
-commit history. The tasks PDF (pages 09-11) explains each item.
+No fields were renamed or removed. These were added:
 
-- [ ] Code, inputs and `outputs/demo_*.json`
-- [ ] `tests/`: your own scenarios and the script that computes your numbers
-- [ ] `README.md` with run commands and a link to your screen recording
-- [ ] `writeup.md` or `writeup.pdf`: design, results, ablation, three failures, what next
-- [ ] `DEVLOG.md` and `DECISIONS.md`
-- [ ] `agent/SETUP.md`, `agent/logs/`, and the agent's instruction and config files
-- [ ] `AI_USE.md`
+- `get_start_information()` also returns `moves` (every real move) and `gaps` (jumps in the log with no recorded move). `route` stops at the first gap.
+- `get_context()` also reads `location_type` and `mission` from the observation, if they are given. Entries in all four lists are dictionaries.
+- `Belief` has four more fields: `subject`, `value`, `last_confirmed` and `superseded_by`.
+- `door_state(room, direction)` is a new function that returns a door's current state and history.
 
-## Track 3 data, quick look
-```python
-import json
-obs = [json.loads(l) for l in open("round1/track3_spatial/observations.jsonl")]
-print(obs[0]["location_id"], obs[0]["pose"], [d["label"] for d in obs[0]["detections"]])
-```
-Things change during the sequence. Notice them.
+## Not finished
+
+- **No `load()`.** `save()` writes events and beliefs, but nothing reads them back yet.
+- **Room type:** simulator observations don't include it, so few old lessons match in that format. This is failure 3 in the write-up.
+- **General lessons** from `consolidate()` are stored as beliefs but not returned by `get_context()`.

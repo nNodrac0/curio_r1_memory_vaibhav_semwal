@@ -31,4 +31,5 @@
 - Did: fixed 07 by matching the most detailed objects first. Rerun: full memory 9/13, no cutoff 9/13, no door updates 8/13, one pile of objects 10/13. Supplied cases unchanged.
 - Decided: report 02, 03 and 12 as the three failures, and 01 as the cost of place-by-place scoring. Not patching them, so the scenarios stay a fair test.
 - Did: the agent drafted writeup.md and checked its figures against the code.
-- Next: review the write-up, then README, AI_USE.md, setup notes and chat logs.
+- Did: the agent drafted README.md and AI_USE.md. The kit's README is now KIT_README.md.
+- Next: review the drafts, fill in the TODOs, then export the chat logs and push.
