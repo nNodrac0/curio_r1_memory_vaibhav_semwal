@@ -28,4 +28,6 @@
 - Noticed: place-by-place scoring did worse than one pile here. It raises exp_001 and other route lessons above the kitchen warning in 01, which drops from first to sixth.
 - Noticed: "no cutoff" passes 12 only because it returns all 22 lessons, so its 8/13 looks better than it is.
 - Agent got wrong: a half-hidden cup listed before the red one was matched to the red cup's belief, so both became red.
-- Next: decide which failures to fix and which to report.
+- Did: fixed 07 by matching the most detailed objects first. Rerun: full memory 9/13, no cutoff 9/13, no door updates 8/13, one pile of objects 10/13. Supplied cases unchanged.
+- Decided: report 02, 03 and 12 as the three failures, and 01 as the cost of place-by-place scoring. Not patching them, so the scenarios stay a fair test.
+- Next: write-up, README, AI_USE.md and chat logs.

@@ -149,3 +149,19 @@ def test_cup_later_called_a_mug_is_the_same_object():
     cups = [b for b in mem.beliefs if b.subject["type"] == "object"]
     assert len(cups) == 1
     assert cups[0].supporting == ["step:1", "step:2"]
+
+
+def cup_colors(mem):
+    return sorted(b.subject["attributes"].get("color", "unknown") for b in mem.beliefs
+                  if b.subject.get("label") == "cup")
+
+
+@pytest.mark.parametrize("hidden_first", [True, False])
+def test_half_hidden_cup_does_not_take_the_red_cups_place(hidden_first):
+    seen = [("cup", {}), ("cup", {"color": "red"})]
+    mem = memory([look(1, "L5", ("cup", {"color": "red"})),
+                  look(2, "L5", *(seen if hidden_first else reversed(seen)))])
+    assert cup_colors(mem) == ["red", "unknown"]
+    # inspecting the hidden cup fills in its colour and doesn't add a third cup
+    mem.add_event(look(3, "L5", ("cup", {"color": "blue"}), ("cup", {"color": "red"})))
+    assert cup_colors(mem) == ["blue", "red"]

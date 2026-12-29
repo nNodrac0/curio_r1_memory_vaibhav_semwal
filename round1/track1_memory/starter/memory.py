@@ -231,7 +231,8 @@ class Memory:
         source = f"step:{step}"
         unmatched = [b for b in self.beliefs
                      if b.subject.get("type") == "object" and b.location == room]
-        for obj in observed:
+        # most detailed first, so a half-hidden cup can't take the place of the red one
+        for obj in sorted(observed, key=lambda o: len(o.get("attributes", {})), reverse=True):
             attributes = obj.get("attributes", {})
             belief = self._match_object(obj["label"], attributes, unmatched)
             if belief is None:

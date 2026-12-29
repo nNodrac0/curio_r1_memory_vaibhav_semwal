@@ -73,7 +73,7 @@
   },
   "own": {
     "full memory": {
-      "passed": 8,
+      "passed": 9,
       "total": 13,
       "failed": [
         {
@@ -182,35 +182,6 @@
           ]
         },
         {
-          "id": "07_half_hidden_cup",
-          "part": "objects",
-          "passed": false,
-          "extras": [],
-          "wrong": [
-            {
-              "check": {
-                "ask": "objects",
-                "room": "L5",
-                "label": "cup",
-                "colors": [
-                  "red",
-                  "unknown"
-                ]
-              },
-              "got": {
-                "colors": [
-                  "red",
-                  "red"
-                ],
-                "statuses": [
-                  "known",
-                  "known"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "id": "12_room_type_not_given",
           "part": "retrieval",
           "passed": false,
@@ -257,7 +228,7 @@
       ]
     },
     "no cutoff": {
-      "passed": 8,
+      "passed": 9,
       "total": 13,
       "failed": [
         {
@@ -399,40 +370,11 @@
               ]
             }
           ]
-        },
-        {
-          "id": "07_half_hidden_cup",
-          "part": "objects",
-          "passed": false,
-          "extras": [],
-          "wrong": [
-            {
-              "check": {
-                "ask": "objects",
-                "room": "L5",
-                "label": "cup",
-                "colors": [
-                  "red",
-                  "unknown"
-                ]
-              },
-              "got": {
-                "colors": [
-                  "red",
-                  "red"
-                ],
-                "statuses": [
-                  "known",
-                  "known"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
     "no door updates": {
-      "passed": 7,
+      "passed": 8,
       "total": 13,
       "failed": [
         {
@@ -591,35 +533,6 @@
           ]
         },
         {
-          "id": "07_half_hidden_cup",
-          "part": "objects",
-          "passed": false,
-          "extras": [],
-          "wrong": [
-            {
-              "check": {
-                "ask": "objects",
-                "room": "L5",
-                "label": "cup",
-                "colors": [
-                  "red",
-                  "unknown"
-                ]
-              },
-              "got": {
-                "colors": [
-                  "red",
-                  "red"
-                ],
-                "statuses": [
-                  "known",
-                  "known"
-                ]
-              }
-            }
-          ]
-        },
-        {
           "id": "12_room_type_not_given",
           "part": "retrieval",
           "passed": false,
@@ -666,7 +579,7 @@
       ]
     },
     "one pile of objects": {
-      "passed": 9,
+      "passed": 10,
       "total": 13,
       "failed": [
         {
@@ -721,35 +634,6 @@
                 "best": "exp_006"
               },
               "got": []
-            }
-          ]
-        },
-        {
-          "id": "07_half_hidden_cup",
-          "part": "objects",
-          "passed": false,
-          "extras": [],
-          "wrong": [
-            {
-              "check": {
-                "ask": "objects",
-                "room": "L5",
-                "label": "cup",
-                "colors": [
-                  "red",
-                  "unknown"
-                ]
-              },
-              "got": {
-                "colors": [
-                  "red",
-                  "red"
-                ],
-                "statuses": [
-                  "known",
-                  "known"
-                ]
-              }
             }
           ]
         },
