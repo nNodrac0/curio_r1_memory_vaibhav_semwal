@@ -44,4 +44,5 @@
 - Did: the agent drafted README.md and AI_USE.md. The kit's README is now KIT_README.md.
 - Did: reviewed the drafts and pushed the repository to GitHub.
 - Did: plotted the results for 171 sets of weights. None passes more than 10 of my 13 scenarios, and nine do one better than ours overall. Kept our weights.
-- Next: add the video link, export the chat logs, check a fresh clone from GitHub and submit.
+- Did: added the video link and the redacted chat logs, and ran everything from a fresh clone of the GitHub repository.
+- Next: submit the form.
