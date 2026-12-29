@@ -35,7 +35,8 @@
 ## Score matches out of 1, with fixed weights
 - Chose: room 0.4, objects 0.4, mission 0.2. Room is match or no match; objects and mission use shared items divided by all items.
 - Why: lessons are mostly about places, and objects describe what is around the agent. The mission says little, because 11 of the 22 experiences share "find cup". These are reasoned choices, not learned from data.
-- Checked: of 171 weight combinations (including this one), 154 kept the same best match for q1 to q4, and 108 of those also left room for a cutoff.
+- Checked: of 171 weight combinations (including this one), 154 kept the same best match for q1 to q4, and 108 of those also left room for a cutoff. This was before the place-by-place change.
+- Checked again on all 23 scenarios (`tests/plot_weights.py`): nine of 171 sets pass one more than ours, by finding the kitchen warning in scenario 12. Kept ours, because switching after seeing the results would be tuning to the test.
 - Considered and rejected: counting shared words (good and bad matches score close together), and counting rare objects more (hardly changed any ranking).
 
 ## Cutoff of 0.45

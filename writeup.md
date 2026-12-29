@@ -74,6 +74,12 @@ The weakest part is finding old lessons.
 - **No door updates:** a door that opened later is still reported as locked.
 - **One pile:** this did better than my final version. In scenario 1, a busy junction, the kitchen warning should come first. Comparing place by place gives `exp_001` a perfect object match and pushes the warning to sixth. One pile puts it first, but only by 0.57 to 0.56. I kept place by place because it finds the warning in another cluttered hallway (in `tests/test_retrieval.py`) where one pile misses it. One scenario is too little to settle this.
 
+### Do the weights matter?
+
+![Scenarios passed for 171 sets of weights](round1/track1_memory/tests/weights.svg)
+
+I tried 171 sets of weights with the cutoff fixed at 0.45. No set passes more than 10 of my 13 scenarios. Nine sets do one better than mine overall, such as 0.35 / 0.40 / 0.25. They pass scenario 12 and still fail 1, 2 and 3. I kept my weights, because switching after seeing these results would be tuning to the test. The nine sets give less weight to the room type, which fits failure 3 below.
+
 ## Three failures
 
 None of these is fixed.
@@ -104,4 +110,4 @@ None of these is fixed.
 2. Treat "avoid" and "do not" as part of the mission's meaning.
 3. Compare the hand-written word list with a small embedding model.
 4. Add `load()`, so memory can carry over between runs.
-5. Plot results for different weights, on new scenarios.
+5. Test the nine better sets of weights on new scenarios.

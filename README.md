@@ -40,6 +40,7 @@ python starter/run_demos.py            # writes outputs/demo_*.json
 python -m pytest -q tests              # 60 pass, 1 expected failure
 python tests/evaluate.py               # results and ablation, writes tests/results.json
 python tests/evaluate.py --failures    # also shows what each failed scenario returned
+python tests/plot_weights.py           # tries 171 sets of weights, writes tests/weights.svg and .csv
 ```
 
 ## Results

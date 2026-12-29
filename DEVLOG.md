@@ -12,7 +12,7 @@
 - Agent got wrong: glimpsed objects were labelled as guesses, and its tests missed a bug that treated every old failure as a locked door. Both are fixed.
 - Agent got wrong: it worded a lesson as "on a dining table", but one supporting example never mentions a table.
 - Next: revisit the room type gap, then add load(), my own test scenarios and the metrics script.
-- Later (out of scope for now): plot results for different weights.
+- Later (out of scope for now): plot results for different weights. (Done on 2026-12-29.)
 - Later, must revisit: how get_context learns the room type. Simulator observations don't include it, so no old lessons match.
 
 ## 2026-12-29
@@ -32,4 +32,6 @@
 - Decided: report 02, 03 and 12 as the three failures, and 01 as the cost of place-by-place scoring. Not patching them, so the scenarios stay a fair test.
 - Did: the agent drafted writeup.md and checked its figures against the code.
 - Did: the agent drafted README.md and AI_USE.md. The kit's README is now KIT_README.md.
-- Next: review the drafts, fill in the TODOs, then export the chat logs and push.
+- Did: reviewed the drafts and pushed the repository to GitHub.
+- Did: plotted the results for 171 sets of weights. None passes more than 10 of my 13 scenarios, and nine do one better than ours overall. Kept our weights.
+- Next: add the video link, export the chat logs, check a fresh clone from GitHub and submit.
