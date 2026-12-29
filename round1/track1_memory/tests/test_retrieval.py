@@ -65,3 +65,38 @@ def test_k_none_returns_every_match():
 def test_missing_details_do_not_crash():
     assert ids({}) == []
     assert ids({"visible": ["fridge", "stove"], "mission": "find cup"}) == ["exp_002"]
+
+
+# Objects are compared place by place in the same type of room, and as one pile otherwise
+def hallway(**glimpses):
+    return {"location_type": "hallway", "visible": ["plant", "doorway"], "glimpses": glimpses,
+            "mission": "find cup"}
+
+
+def test_clutter_next_door_does_not_weaken_a_perfect_match():
+    cluttered = hallway(N=["fridge", "stove", "counter"], E=["sofa", "tv", "lamp"],
+                        W=["desk", "bookshelf", "chair", "printer"])
+    assert score_of("exp_001", cluttered) == 1.0
+
+
+def test_clutter_does_not_hide_the_kitchen_warning():
+    cluttered = hallway(N=["fridge", "sink"], E=["sofa", "tv", "lamp"],
+                        W=["desk", "bookshelf", "chair", "printer", "box"])
+    assert "exp_022" in ids(cluttered, k=None)
+
+
+def test_one_object_next_door_is_not_a_perfect_match_for_another_room_type():
+    garage = {"location_type": "garage", "visible": ["car"], "glimpses": {"E": ["sofa"], "N": ["box"]},
+              "mission": "find cup"}
+    assert ids(garage, k=None) == []
+
+
+def test_unknown_room_type_still_uses_what_is_next_door():
+    unknown = {"visible": ["plant"], "glimpses": {"E": ["fridge", "stove"]}, "mission": "find cup"}
+    assert ids(unknown, k=None) == ["exp_002"]
+
+
+@pytest.mark.xfail(strict=True, reason="known weakness: with nothing else in view, the sofa is the whole pile")
+def test_empty_garage_with_a_sofa_next_door_matches_nothing():
+    garage = {"location_type": "garage", "visible": [], "glimpses": {"E": ["sofa"]}, "mission": "find cup"}
+    assert ids(garage, k=None) == []

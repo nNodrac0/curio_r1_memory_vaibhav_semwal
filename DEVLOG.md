@@ -14,3 +14,10 @@
 - Next: revisit the room type gap, then add load(), my own test scenarios and the metrics script.
 - Later (out of scope for now): plot results for different weights.
 - Later, must revisit: how get_context learns the room type. Simulator observations don't include it, so no old lessons match.
+
+## 2026-12-29
+- Did: found that clutter seen through other doorways weakens good matches in `score`. In a hallway with 12 objects in view, the kitchen warning exp_022 was missed. Rewrote the object part myself: places are compared one by one when the room type matches, and as one pile otherwise.
+- Did: the agent added five tests for this change. 58 tests pass, and one is marked as a known failure.
+- Agent got wrong: it suggested ignoring other doorways when the room types differ. My version keeps them, so it still finds the kitchen lesson when the room type is unknown.
+- Known weakness: in an empty garage with only a sofa next door, two living room lessons still match (0.60).
+- Next: write my own scenarios with the right answers decided before running them, then the results script and ablation.
