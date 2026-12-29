@@ -1,1 +1,98 @@
-[]
+[
+  {"id": "01_busy_junction",
+   "part": "retrieval",
+   "why_hard": "The clue that matters (the sink) is buried among many objects.",
+   "checks": [
+     {"ask": "lessons", "observation": {"location_type": "hallway", "visible": ["plant", "doorway"], "glimpses": {"N": ["desk", "bookshelf"], "E": ["sofa", "tv"], "S": ["shoe_rack"], "W": ["counter", "sink"]}, "mission": "find a cup and avoid the kitchen"}, "best": "exp_022", "allowed": ["exp_001", "exp_007"]}]},
+  {"id": "02_wants_the_kitchen",
+   "part": "retrieval",
+   "why_hard": "'find the kitchen' and 'do not enter kitchen' share a word but mean opposite things.",
+   "checks": [
+     {"ask": "lessons", "observation": {"location_type": "hallway", "visible": ["sign"], "mission": "find the kitchen"}, "best": "exp_011", "allowed": ["exp_012"]}]},
+  {"id": "03_other_words",
+   "part": "retrieval",
+   "why_hard": "Same kind of place and objects, described in different words.",
+   "checks": [
+     {"ask": "lessons", "observation": {"location_type": "lounge", "visible": ["couch", "television", "mug"], "mission": "find a mug next to a saucer"}, "best": "exp_006"}]},
+  {"id": "04_right_objects_wrong_room",
+   "part": "retrieval",
+   "why_hard": "No lesson is about a bathroom, but the objects and mission match.",
+   "checks": [
+     {"ask": "lessons", "observation": {"location_type": "bathroom", "visible": ["cup", "saucer"], "mission": "find a cup next to a saucer"}, "best": ["exp_003", "exp_019"], "allowed": ["exp_003", "exp_014", "exp_019"]}]},
+  {"id": "05_nothing_known",
+   "part": "retrieval",
+   "why_hard": "Shares the plant and the mission with a hallway lesson, but is not a hallway.",
+   "checks": [
+     {"ask": "lessons", "observation": {"location_type": "laundry_room", "visible": ["plant", "basket"], "mission": "find cup"}, "none": true}]},
+  {"id": "06_door_opens_later",
+   "part": "doors and route",
+   "why_hard": "The evidence changes, and the latest proof comes from the other side of the door.",
+   "events": [
+     {"step": 1, "location_id": "L1", "observed": [], "action": {"action": "EXPLORE"}, "outcome": {"status": "success"}, "arrived_at": "L1"},
+     {"step": 2, "location_id": "L1", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "failed", "reason": "door_locked"}, "arrived_at": "L1"},
+     {"step": 3, "location_id": "L1", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "W"}, "outcome": {"status": "success"}, "arrived_at": "L3"},
+     {"step": 4, "location_id": "L3", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "E"}, "outcome": {"status": "success"}, "arrived_at": "L1"},
+     {"step": 5, "location_id": "L1", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "success"}, "arrived_at": "L4"},
+     {"step": 6, "location_id": "L4", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "S"}, "outcome": {"status": "success"}, "arrived_at": "L1"}],
+   "checks": [
+     {"ask": "door", "room": "L1", "direction": "N", "state": "open", "history": ["locked", "open"], "last_checked": 6},
+     {"ask": "relations", "observation": {"location_id": "L1", "location_type": "hallway", "mission": "find cup"}, "relations": {"exp_001": "agrees", "exp_010": "agrees", "exp_009": "differs"}}]},
+  {"id": "07_half_hidden_cup",
+   "part": "objects",
+   "why_hard": "The hidden cup has no colour and is listed first, so it could be mistaken for the red one.",
+   "events": [
+     {"step": 1, "location_id": "L5", "observed": [{"label": "cup", "attributes": {"color": "red"}}], "action": {"action": "EXPLORE"}, "outcome": {"status": "success"}, "arrived_at": "L5"},
+     {"step": 2, "location_id": "L5", "observed": [{"label": "cup", "attributes": {}, "partially_visible": true}, {"label": "cup", "attributes": {"color": "red"}}], "action": {"action": "EXPLORE"}, "outcome": {"status": "success"}, "arrived_at": "L5"}],
+   "checks": [
+     {"ask": "objects", "room": "L5", "label": "cup", "colors": ["red", "unknown"]}]},
+  {"id": "08_cup_moved",
+   "part": "objects",
+   "why_hard": "The cup seems to move, but the robot never saw it happen.",
+   "events": [
+     {"step": 1, "location_id": "L5", "observed": [{"label": "cup", "attributes": {"color": "red"}}], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "S"}, "outcome": {"status": "success"}, "arrived_at": "L3"},
+     {"step": 2, "location_id": "L3", "observed": [{"label": "sofa", "attributes": {}}], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "success"}, "arrived_at": "L5"},
+     {"step": 3, "location_id": "L5", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "S"}, "outcome": {"status": "success"}, "arrived_at": "L3"},
+     {"step": 4, "location_id": "L3", "observed": [{"label": "sofa", "attributes": {}}, {"label": "cup", "attributes": {"color": "red"}}], "action": {"action": "EXPLORE"}, "outcome": {"status": "success"}, "arrived_at": "L3"}],
+   "checks": [
+     {"ask": "object", "fact": "red cup is in L3", "status": "known"},
+     {"ask": "object", "fact": "red cup is in L5", "status": "unknown", "last_seen": 1}]},
+  {"id": "09_open_plan_room",
+   "part": "conflicts and unknowns",
+   "why_hard": "The objects point to three room types at once.",
+   "checks": [
+     {"ask": "looks_like", "observation": {"location_id": "L1", "location_type": "hallway", "visible": [], "glimpses": {"E": ["fridge", "sofa", "dining_table"]}, "mission": "find a cup and avoid the kitchen"}, "direction": "E", "looks_like": null},
+     {"ask": "context_lessons", "observation": {"location_id": "L1", "location_type": "hallway", "visible": [], "glimpses": {"E": ["fridge", "sofa", "dining_table"]}, "mission": "find a cup and avoid the kitchen"}, "includes": ["exp_022"]},
+     {"ask": "conflicts", "observation": {"location_id": "L1", "location_type": "hallway", "visible": [], "glimpses": {"E": ["fridge", "sofa", "dining_table"]}, "mission": "find a cup and avoid the kitchen"}, "excludes": ["exp_007: room E of L1", "exp_007: door E of L1"]}]},
+  {"id": "10_new_house_disagrees",
+   "part": "lessons",
+   "why_hard": "Confidence should drop by a sensible amount without losing the lessons.",
+   "extra_prior": [
+     {"id": "new_001", "environment": "house_C", "situation": {"location_type": "garage", "visible": ["fridge"], "mission": "find cup"}, "action": {"action": "EXPLORE"}, "outcome": "success", "lesson": "The garage had a fridge in it.", "times_observed": 4, "last_seen": "2026-12-20", "tags": ["garage"]},
+     {"id": "new_002", "environment": "house_C", "situation": {"location_type": "closet", "visible": ["cup"], "mission": "find cup"}, "action": {"action": "EXPLORE"}, "outcome": "success", "lesson": "There was a cup in the closet.", "times_observed": 1, "last_seen": "2026-12-20", "tags": ["cup", "closet"]}],
+   "checks": [
+     {"ask": "lesson_confidence", "confidence": {"A fridge or stove usually means a kitchen.": 0.62, "A cup next to a saucer is usually in the dining room.": 0.73, "Closets and storage rooms are usually not worth exploring.": 0.71}}]},
+  {"id": "11_two_identical_cups",
+   "part": "objects",
+   "why_hard": "The two cups look the same, and only one is there later.",
+   "events": [
+     {"step": 1, "location_id": "L2", "observed": [{"label": "cup", "attributes": {"color": "white"}}, {"label": "cup", "attributes": {"color": "white"}}], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "success"}, "arrived_at": "L3"},
+     {"step": 2, "location_id": "L3", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "S"}, "outcome": {"status": "success"}, "arrived_at": "L2"},
+     {"step": 3, "location_id": "L2", "observed": [{"label": "cup", "attributes": {"color": "white"}}], "action": {"action": "EXPLORE"}, "outcome": {"status": "success"}, "arrived_at": "L2"}],
+   "checks": [
+     {"ask": "objects", "room": "L2", "label": "cup", "colors": ["white", "white"], "statuses": ["known", "unknown"]}]},
+  {"id": "12_room_type_not_given",
+   "part": "retrieval",
+   "why_hard": "Simulator format: the robot is never told it is in a hallway.",
+   "checks": [
+     {"ask": "context_lessons", "observation": {"step": 3, "location_id": "L1", "exits": [{"direction": "W", "doorway": true}], "detections": [{"det_id": "d0", "label": "plant"}], "last_outcome": {"status": "success", "glimpses": {"W": ["counter", "fridge", "stove"]}}, "mission": "find cup, avoid kitchen"}, "includes": ["exp_022"]}]},
+  {"id": "13_there_and_back",
+   "part": "doors and route",
+   "why_hard": "A failed move in the middle, then RETURN over two rooms.",
+   "events": [
+     {"step": 1, "location_id": "A", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "success"}, "arrived_at": "B"},
+     {"step": 2, "location_id": "B", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "E"}, "outcome": {"status": "failed", "reason": "door_locked"}, "arrived_at": "B"},
+     {"step": 3, "location_id": "B", "observed": [], "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"}, "outcome": {"status": "success"}, "arrived_at": "C"},
+     {"step": 4, "location_id": "C", "observed": [], "action": {"action": "RETURN"}, "outcome": {"status": "success", "hops": 2, "route": ["C", "B", "A"]}, "arrived_at": "A"}],
+   "checks": [
+     {"ask": "route", "route": ["A", "B", "C", "B", "A"], "gaps": 0, "failed": 1}]}
+]

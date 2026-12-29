@@ -5,6 +5,8 @@
 
 How it is counted: each scenario has one or more checks. A check passes only if every answer written in it
 is matched. A scenario passes only if all its checks pass. The right answers are in scenarios_*.json.
+"best" can list several acceptable first lessons. Lessons that are neither "best" nor "allowed" don't fail
+a check, but they are counted as extras.
 """
 import json
 import sys
@@ -54,40 +56,70 @@ def answer(mem, check):
     ask = check["ask"]
     if ask == "lessons":
         got = [exp["id"] for exp, _ in mem.retrieve(situation, check.get("k", 3))]
+        best = check.get("best", [])
+        best = [best] if isinstance(best, str) else best
         return all([not check.get("none") or got == [],
-                    "best" not in check or got[:1] == [check["best"]],
+                    not best or (got != [] and got[0] in best),
                     set(check.get("includes", [])) <= set(got),
                     not set(check.get("excludes", [])) & set(got)]), got
     if ask == "door":
         door = mem.door_state(check["room"], check["direction"])
-        got = {"state": door["state"], "history": [h["state"] for h in door["history"]]}
+        got = {"state": door["state"], "history": [h["state"] for h in door["history"]],
+               "last_checked": door["last_checked"]}
     elif ask == "route":
         info = mem.get_start_information()
-        got = {"route": info["route"], "gaps": len(info["gaps"])}
+        got = {"route": info["route"], "gaps": len(info["gaps"]), "failed": len(mem.failed_actions())}
     elif ask == "object":
         got = next(({"fact": b.fact, "status": b.status, "last_seen": b.last_confirmed}
                     for b in mem.beliefs if b.fact == check["fact"]), {})
-    elif ask in ("conflicts", "unknowns"):
+    elif ask == "objects":   # every object with this label that memory places in this room
+        beliefs = [b for b in mem.beliefs if b.subject.get("type") == "object"
+                   and b.location == check["room"] and b.subject["label"] == check["label"]]
+        got = {"colors": sorted(b.subject["attributes"].get("color", "unknown") for b in beliefs),
+               "statuses": sorted(b.status for b in beliefs)}
+    elif ask == "lesson_confidence":
+        got = {"confidence": {b.fact: b.confidence for b in mem.consolidate()}}
+    elif ask == "relations":   # does each old lesson agree with today?
+        relations = {p["id"]: p["relation"] for p in mem.get_context(situation)["prior"]}
+        got = {"relations": {exp: relations.get(exp, "not found") for exp in check["relations"]}}
+    elif ask == "looks_like":
+        facts = mem.get_context(situation)["current_run"]
+        got = {"looks_like": next((f["looks_like"] for f in facts if f["type"] == "glimpse"
+                                   and f["direction"] == check["direction"]), "not reported")}
+    elif ask in ("conflicts", "unknowns", "context_lessons"):
         context = mem.get_context(situation)
-        got = ([f"{c['prior']['source']}: {c['about']}" for c in context["conflicts"]] if ask == "conflicts"
-               else [u["about"] for u in context["unknowns"]])
+        got = {"conflicts": [f"{c['prior']['source']}: {c['about']}" for c in context["conflicts"]],
+               "unknowns": [u["about"] for u in context["unknowns"]],
+               "context_lessons": [p["id"] for p in context["prior"]]}[ask]
         return all(["exactly" not in check or sorted(got) == sorted(check["exactly"]),
                     set(check.get("includes", [])) <= set(got),
                     not set(check.get("excludes", [])) & set(got)]), got
     else:
         raise ValueError(f"unknown question: {ask}")
-    wanted = {k: v for k, v in check.items() if k not in ("ask", "room", "direction")}
+    wanted = {k: v for k, v in check.items() if k not in ("ask", "room", "direction", "label", "query", "observation")}
     return all(got.get(k) == v for k, v in wanted.items()), got
+
+
+def extras(checks):
+    """Returned lessons that the answer neither asked for nor allowed."""
+    found = []
+    for check, _, got in checks:
+        if check["ask"] == "lessons" and "best" in check:
+            best = [check["best"]] if isinstance(check["best"], str) else check["best"]
+            found += [exp for exp in got if exp not in [*best, *check.get("allowed", [])]]
+    return found
 
 
 def run(version, scenarios):
     results = []
     for scenario in scenarios:
         mem = version(DATA / "prior_experiences.json")
+        mem.prior += scenario.get("extra_prior", [])
         for event in load_events(DATA / scenario["log"]) if "log" in scenario else scenario.get("events", []):
             mem.add_event(event)
         checks = [(check, *answer(mem, check)) for check in scenario["checks"]]
         results.append({"id": scenario["id"], "part": scenario["part"], "passed": all(ok for _, ok, _ in checks),
+                        "extras": extras(checks),
                         "wrong": [{"check": check, "got": got} for check, ok, got in checks if not ok]})
     return results
 
@@ -108,6 +140,8 @@ def main():
             print(f"{name:22}" + "".join(f"{f'{sum(g)}/{len(g)}':>25}" for g in groups))
             report.setdefault(source, {})[name] = {"passed": sum(groups[-1]), "total": len(results),
                                                    "failed": [r for r in results if not r["passed"]]}
+            if name == "full memory":
+                print(f"{'':22}(extra lessons: {sum(len(r['extras']) for r in results)})")
             if "--failures" in sys.argv:
                 for r in results:
                     for wrong in r["wrong"]:

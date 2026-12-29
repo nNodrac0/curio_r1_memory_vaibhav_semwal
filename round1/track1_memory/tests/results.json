@@ -13,6 +13,7 @@
           "id": "q5_unknown",
           "part": "retrieval",
           "passed": false,
+          "extras": [],
           "wrong": [
             {
               "check": {
@@ -38,6 +39,7 @@
           "id": "door_changes",
           "part": "doors and route",
           "passed": false,
+          "extras": [],
           "wrong": [
             {
               "check": {
@@ -55,7 +57,8 @@
                 "state": "locked",
                 "history": [
                   "locked"
-                ]
+                ],
+                "last_checked": 2
               }
             }
           ]
