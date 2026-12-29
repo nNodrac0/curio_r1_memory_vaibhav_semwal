@@ -70,5 +70,734 @@
       "total": 10,
       "failed": []
     }
+  },
+  "own": {
+    "full memory": {
+      "passed": 8,
+      "total": 13,
+      "failed": [
+        {
+          "id": "01_busy_junction",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_017"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "plant",
+                    "doorway"
+                  ],
+                  "glimpses": {
+                    "N": [
+                      "desk",
+                      "bookshelf"
+                    ],
+                    "E": [
+                      "sofa",
+                      "tv"
+                    ],
+                    "S": [
+                      "shoe_rack"
+                    ],
+                    "W": [
+                      "counter",
+                      "sink"
+                    ]
+                  },
+                  "mission": "find a cup and avoid the kitchen"
+                },
+                "best": "exp_022",
+                "allowed": [
+                  "exp_001",
+                  "exp_007"
+                ]
+              },
+              "got": [
+                "exp_001",
+                "exp_007",
+                "exp_017"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "02_wants_the_kitchen",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_022"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "sign"
+                  ],
+                  "mission": "find the kitchen"
+                },
+                "best": "exp_011",
+                "allowed": [
+                  "exp_012"
+                ]
+              },
+              "got": [
+                "exp_012",
+                "exp_011",
+                "exp_022"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "03_other_words",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "lounge",
+                  "visible": [
+                    "couch",
+                    "television",
+                    "mug"
+                  ],
+                  "mission": "find a mug next to a saucer"
+                },
+                "best": "exp_006"
+              },
+              "got": []
+            }
+          ]
+        },
+        {
+          "id": "07_half_hidden_cup",
+          "part": "objects",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "objects",
+                "room": "L5",
+                "label": "cup",
+                "colors": [
+                  "red",
+                  "unknown"
+                ]
+              },
+              "got": {
+                "colors": [
+                  "red",
+                  "red"
+                ],
+                "statuses": [
+                  "known",
+                  "known"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "12_room_type_not_given",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "context_lessons",
+                "observation": {
+                  "step": 3,
+                  "location_id": "L1",
+                  "exits": [
+                    {
+                      "direction": "W",
+                      "doorway": true
+                    }
+                  ],
+                  "detections": [
+                    {
+                      "det_id": "d0",
+                      "label": "plant"
+                    }
+                  ],
+                  "last_outcome": {
+                    "status": "success",
+                    "glimpses": {
+                      "W": [
+                        "counter",
+                        "fridge",
+                        "stove"
+                      ]
+                    }
+                  },
+                  "mission": "find cup, avoid kitchen"
+                },
+                "includes": [
+                  "exp_022"
+                ]
+              },
+              "got": []
+            }
+          ]
+        }
+      ]
+    },
+    "no cutoff": {
+      "passed": 8,
+      "total": 13,
+      "failed": [
+        {
+          "id": "01_busy_junction",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_017"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "plant",
+                    "doorway"
+                  ],
+                  "glimpses": {
+                    "N": [
+                      "desk",
+                      "bookshelf"
+                    ],
+                    "E": [
+                      "sofa",
+                      "tv"
+                    ],
+                    "S": [
+                      "shoe_rack"
+                    ],
+                    "W": [
+                      "counter",
+                      "sink"
+                    ]
+                  },
+                  "mission": "find a cup and avoid the kitchen"
+                },
+                "best": "exp_022",
+                "allowed": [
+                  "exp_001",
+                  "exp_007"
+                ]
+              },
+              "got": [
+                "exp_001",
+                "exp_007",
+                "exp_017"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "02_wants_the_kitchen",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_022"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "sign"
+                  ],
+                  "mission": "find the kitchen"
+                },
+                "best": "exp_011",
+                "allowed": [
+                  "exp_012"
+                ]
+              },
+              "got": [
+                "exp_012",
+                "exp_011",
+                "exp_022"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "03_other_words",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_016",
+            "exp_019",
+            "exp_013"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "lounge",
+                  "visible": [
+                    "couch",
+                    "television",
+                    "mug"
+                  ],
+                  "mission": "find a mug next to a saucer"
+                },
+                "best": "exp_006"
+              },
+              "got": [
+                "exp_016",
+                "exp_019",
+                "exp_013"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "05_nothing_known",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "laundry_room",
+                  "visible": [
+                    "plant",
+                    "basket"
+                  ],
+                  "mission": "find cup"
+                },
+                "none": true
+              },
+              "got": [
+                "exp_016",
+                "exp_001",
+                "exp_015"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "07_half_hidden_cup",
+          "part": "objects",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "objects",
+                "room": "L5",
+                "label": "cup",
+                "colors": [
+                  "red",
+                  "unknown"
+                ]
+              },
+              "got": {
+                "colors": [
+                  "red",
+                  "red"
+                ],
+                "statuses": [
+                  "known",
+                  "known"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "no door updates": {
+      "passed": 7,
+      "total": 13,
+      "failed": [
+        {
+          "id": "01_busy_junction",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_017"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "plant",
+                    "doorway"
+                  ],
+                  "glimpses": {
+                    "N": [
+                      "desk",
+                      "bookshelf"
+                    ],
+                    "E": [
+                      "sofa",
+                      "tv"
+                    ],
+                    "S": [
+                      "shoe_rack"
+                    ],
+                    "W": [
+                      "counter",
+                      "sink"
+                    ]
+                  },
+                  "mission": "find a cup and avoid the kitchen"
+                },
+                "best": "exp_022",
+                "allowed": [
+                  "exp_001",
+                  "exp_007"
+                ]
+              },
+              "got": [
+                "exp_001",
+                "exp_007",
+                "exp_017"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "02_wants_the_kitchen",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_022"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "sign"
+                  ],
+                  "mission": "find the kitchen"
+                },
+                "best": "exp_011",
+                "allowed": [
+                  "exp_012"
+                ]
+              },
+              "got": [
+                "exp_012",
+                "exp_011",
+                "exp_022"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "03_other_words",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "lounge",
+                  "visible": [
+                    "couch",
+                    "television",
+                    "mug"
+                  ],
+                  "mission": "find a mug next to a saucer"
+                },
+                "best": "exp_006"
+              },
+              "got": []
+            }
+          ]
+        },
+        {
+          "id": "06_door_opens_later",
+          "part": "doors and route",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "door",
+                "room": "L1",
+                "direction": "N",
+                "state": "open",
+                "history": [
+                  "locked",
+                  "open"
+                ],
+                "last_checked": 6
+              },
+              "got": {
+                "state": "locked",
+                "history": [
+                  "locked"
+                ],
+                "last_checked": 2
+              }
+            },
+            {
+              "check": {
+                "ask": "relations",
+                "observation": {
+                  "location_id": "L1",
+                  "location_type": "hallway",
+                  "mission": "find cup"
+                },
+                "relations": {
+                  "exp_001": "agrees",
+                  "exp_010": "agrees",
+                  "exp_009": "differs"
+                }
+              },
+              "got": {
+                "relations": {
+                  "exp_001": "differs",
+                  "exp_010": "differs",
+                  "exp_009": "agrees"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "07_half_hidden_cup",
+          "part": "objects",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "objects",
+                "room": "L5",
+                "label": "cup",
+                "colors": [
+                  "red",
+                  "unknown"
+                ]
+              },
+              "got": {
+                "colors": [
+                  "red",
+                  "red"
+                ],
+                "statuses": [
+                  "known",
+                  "known"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "12_room_type_not_given",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "context_lessons",
+                "observation": {
+                  "step": 3,
+                  "location_id": "L1",
+                  "exits": [
+                    {
+                      "direction": "W",
+                      "doorway": true
+                    }
+                  ],
+                  "detections": [
+                    {
+                      "det_id": "d0",
+                      "label": "plant"
+                    }
+                  ],
+                  "last_outcome": {
+                    "status": "success",
+                    "glimpses": {
+                      "W": [
+                        "counter",
+                        "fridge",
+                        "stove"
+                      ]
+                    }
+                  },
+                  "mission": "find cup, avoid kitchen"
+                },
+                "includes": [
+                  "exp_022"
+                ]
+              },
+              "got": []
+            }
+          ]
+        }
+      ]
+    },
+    "one pile of objects": {
+      "passed": 9,
+      "total": 13,
+      "failed": [
+        {
+          "id": "02_wants_the_kitchen",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [
+            "exp_022"
+          ],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "hallway",
+                  "visible": [
+                    "sign"
+                  ],
+                  "mission": "find the kitchen"
+                },
+                "best": "exp_011",
+                "allowed": [
+                  "exp_012"
+                ]
+              },
+              "got": [
+                "exp_012",
+                "exp_011",
+                "exp_022"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "03_other_words",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "observation": {
+                  "location_type": "lounge",
+                  "visible": [
+                    "couch",
+                    "television",
+                    "mug"
+                  ],
+                  "mission": "find a mug next to a saucer"
+                },
+                "best": "exp_006"
+              },
+              "got": []
+            }
+          ]
+        },
+        {
+          "id": "07_half_hidden_cup",
+          "part": "objects",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "objects",
+                "room": "L5",
+                "label": "cup",
+                "colors": [
+                  "red",
+                  "unknown"
+                ]
+              },
+              "got": {
+                "colors": [
+                  "red",
+                  "red"
+                ],
+                "statuses": [
+                  "known",
+                  "known"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "12_room_type_not_given",
+          "part": "retrieval",
+          "passed": false,
+          "extras": [],
+          "wrong": [
+            {
+              "check": {
+                "ask": "context_lessons",
+                "observation": {
+                  "step": 3,
+                  "location_id": "L1",
+                  "exits": [
+                    {
+                      "direction": "W",
+                      "doorway": true
+                    }
+                  ],
+                  "detections": [
+                    {
+                      "det_id": "d0",
+                      "label": "plant"
+                    }
+                  ],
+                  "last_outcome": {
+                    "status": "success",
+                    "glimpses": {
+                      "W": [
+                        "counter",
+                        "fridge",
+                        "stove"
+                      ]
+                    }
+                  },
+                  "mission": "find cup, avoid kitchen"
+                },
+                "includes": [
+                  "exp_022"
+                ]
+              },
+              "got": []
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -22,4 +22,10 @@
 - Known weakness: in an empty garage with only a sofa next door, two living room lessons still match (0.60).
 - Did: the agent built the results script (tests/evaluate.py) with three ablations. Supplied cases: full memory 10/10, no cutoff 9/10, no door updates 9/10, one pile of objects 10/10.
 - Noticed: the supplied cases are too easy. Removing the place-by-place scoring changes nothing on them, so my own scenarios need cluttered rooms.
-- Next: write my own scenarios with the right answers decided before running them, then rerun the results and ablation.
+- Did: decided 13 scenarios and their answers (ten were my ideas, and one of those was swapped for a harder version; the agent suggested three more). Committed them unrun (a829e80), then ran them.
+- First run: full memory 8/13. Failed: 01 busy junction, 02 wants the kitchen, 03 other words, 07 half-hidden cup, 12 room type not given.
+- Ablation on my scenarios: no cutoff 8/13, no door updates 7/13, one pile of objects 9/13.
+- Noticed: place-by-place scoring did worse than one pile here. It raises exp_001 and other route lessons above the kitchen warning in 01, which drops from first to sixth.
+- Noticed: "no cutoff" passes 12 only because it returns all 22 lessons, so its 8/13 looks better than it is.
+- Agent got wrong: a half-hidden cup listed before the red one was matched to the red cup's belief, so both became red.
+- Next: decide which failures to fix and which to report.
