@@ -1,0 +1,71 @@
+{
+  "supplied": {
+    "full memory": {
+      "passed": 10,
+      "total": 10,
+      "failed": []
+    },
+    "no cutoff": {
+      "passed": 9,
+      "total": 10,
+      "failed": [
+        {
+          "id": "q5_unknown",
+          "part": "retrieval",
+          "passed": false,
+          "wrong": [
+            {
+              "check": {
+                "ask": "lessons",
+                "query": "q5_unknown",
+                "none": true
+              },
+              "got": [
+                "exp_016",
+                "exp_015",
+                "exp_001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "no door updates": {
+      "passed": 9,
+      "total": 10,
+      "failed": [
+        {
+          "id": "door_changes",
+          "part": "doors and route",
+          "passed": false,
+          "wrong": [
+            {
+              "check": {
+                "ask": "door",
+                "room": "L1",
+                "direction": "N",
+                "state": "locked",
+                "history": [
+                  "locked",
+                  "open",
+                  "locked"
+                ]
+              },
+              "got": {
+                "state": "locked",
+                "history": [
+                  "locked"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "one pile of objects": {
+      "passed": 10,
+      "total": 10,
+      "failed": []
+    }
+  }
+}

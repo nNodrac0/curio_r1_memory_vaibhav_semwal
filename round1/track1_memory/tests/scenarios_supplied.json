@@ -1,0 +1,27 @@
+[
+  {"id": "q1_retrieve", "part": "retrieval", "checks": [
+    {"ask": "lessons", "query": "q1_retrieve", "best": "exp_003"}]},
+  {"id": "q2_kitchen_glimpse", "part": "retrieval", "checks": [
+    {"ask": "lessons", "query": "q2_kitchen_glimpse", "best": "exp_022"}]},
+  {"id": "q3_best_match", "part": "retrieval", "checks": [
+    {"ask": "lessons", "query": "q3_conflict", "best": "exp_001"}]},
+  {"id": "q4_occlusion", "part": "retrieval", "checks": [
+    {"ask": "lessons", "query": "q4_occlusion", "best": "exp_008"}]},
+  {"id": "q5_unknown", "part": "retrieval", "checks": [
+    {"ask": "lessons", "query": "q5_unknown", "none": true}]},
+  {"id": "door_changes", "part": "doors and route", "log": "current_run_door_changes.jsonl", "checks": [
+    {"ask": "door", "room": "L1", "direction": "N", "state": "locked", "history": ["locked", "open", "locked"]},
+    {"ask": "door", "room": "L4", "direction": "S", "state": "locked"}]},
+  {"id": "example_route", "part": "doors and route", "log": "current_run_example.jsonl", "checks": [
+    {"ask": "route", "route": ["L0", "L1", "L3", "L5", "L4", "L7", "L4"], "gaps": 0},
+    {"ask": "door", "room": "L1", "direction": "N", "state": "locked"}]},
+  {"id": "q3_conflict", "part": "conflicts and unknowns", "log": "current_run_example.jsonl", "checks": [
+    {"ask": "conflicts", "query": "q3_conflict", "observation": {"location_id": "L1"},
+     "exactly": ["exp_001: door N of L1", "exp_010: door N of L1", "exp_007: room E of L1", "exp_002: room W of L1"]},
+    {"ask": "unknowns", "query": "q3_conflict", "observation": {"location_id": "L1"}, "exactly": ["door E of L1"]}]},
+  {"id": "q6_door_now", "part": "conflicts and unknowns", "log": "current_run_door_changes.jsonl", "checks": [
+    {"ask": "conflicts", "query": "q6_door_now",
+     "exactly": ["exp_001: door N of L1", "exp_010: door N of L1", "exp_002: room W of L1"]}]},
+  {"id": "red_cup", "part": "objects", "log": "current_run_example.jsonl", "checks": [
+    {"ask": "object", "fact": "red cup is in L5", "status": "known", "last_seen": 9}]}
+]

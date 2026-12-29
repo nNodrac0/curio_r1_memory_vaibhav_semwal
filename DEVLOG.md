@@ -20,4 +20,6 @@
 - Did: the agent added five tests for this change. 58 tests pass, and one is marked as a known failure.
 - Agent got wrong: it suggested ignoring other doorways when the room types differ. My version keeps them, so it still finds the kitchen lesson when the room type is unknown.
 - Known weakness: in an empty garage with only a sofa next door, two living room lessons still match (0.60).
-- Next: write my own scenarios with the right answers decided before running them, then the results script and ablation.
+- Did: the agent built the results script (tests/evaluate.py) with three ablations. Supplied cases: full memory 10/10, no cutoff 9/10, no door updates 9/10, one pile of objects 10/10.
+- Noticed: the supplied cases are too easy. Removing the place-by-place scoring changes nothing on them, so my own scenarios need cluttered rooms.
+- Next: write my own scenarios with the right answers decided before running them, then rerun the results and ablation.
