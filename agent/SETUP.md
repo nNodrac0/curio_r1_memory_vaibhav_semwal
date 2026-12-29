@@ -2,7 +2,7 @@
 
 ## Tools
 - Agent and model: Claude Code (desktop app), Claude Opus 5.6 (`claude-opus-5-6`)
-- Editor and extensions: TODO
+- Editor and extensions: VS Code with Python, Pylance, Python Debugger and Python Environments (all from Microsoft). GitHub Theme and Live Server were also installed but are not needed.
 - Python version: 3.11.9 on Windows 11
 
 ## Recreate the environment
