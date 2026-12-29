@@ -124,3 +124,10 @@
 ## No lessons from compass directions
 - Why: north has no meaning across houses. "North doors are usually open" would score 0.75, mostly from one door in house A.
 - Not ruled out: a lesson such as "a locked door may open later", if more evidence appears.
+
+## Compare objects place by place when the room type matches
+- Chose: in the same type of room, compare the current room and each doorway view separately and use the best match. Otherwise, compare everything in one pile. I wrote this change myself.
+- Why: clutter seen through other doorways watered down good matches. With 12 objects in view, the kitchen warning exp_022 was missed.
+- Why one pile for other room types: the robot did see those objects, so I kept them. The kitchen lesson is still found when the room type is unknown.
+- Considered and rejected: one pile everywhere (the old code), place by place everywhere (one sofa next door made living room lessons match in a garage), and ignoring doorway views when the room types differ (the agent's suggestion).
+- Trade-off: on my scenarios, one pile everywhere scores 10/13 and this scores 9/13. In scenario 01, exp_001 becomes a perfect object match and pushes the kitchen warning to sixth.

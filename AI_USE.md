@@ -21,7 +21,7 @@ My scenario with a half-hidden cup also exposed a bug in the agent's code: it sa
 
 The object part of `score()` in `starter/memory.py` (commit `d0c129a`). It compares places one by one when the room type matches, and as one pile otherwise.
 
-TODO: why you wrote it yourself, and why you kept one pile when the room types differ.
+I found the problem and proposed the fix, then wrote the change myself. When the room types differ, the agent's version ignored everything seen through the doorways. I decided to keep those objects, because the robot did see them.
 
 **If you used a mock instead of a real model (Decision track), say which behaviour you tested without one:**
 
